@@ -225,6 +225,26 @@ h1,h2,h3,p{margin:0}
 }
 @media (max-width:520px){ .opts{grid-template-columns:minmax(0,1fr)} .chips,.bteams{grid-template-columns:minmax(0,1fr)} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* ---------- заставка ---------- */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#eef5ee;background:#06130d;overflow:hidden;transition:opacity .7s ease,transform .7s ease;padding:24px max(16px,env(safe-area-inset-left,0px))}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash .scene{position:absolute;inset:0;width:100%;height:100%}
+#splash .sc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px);max-width:900px;margin-top:-10vh}
+#splash .sflag{display:flex;width:84px;height:10px;border-radius:2px;overflow:hidden}
+#splash .sflag i{flex:1}#splash .sflag i:nth-child(1){background:#1faa5a}#splash .sflag i:nth-child(2){background:#fff}#splash .sflag i:nth-child(3){background:#e5483d}
+#splash .sk{font-family:var(--font-body);font-weight:700;font-size:clamp(.75rem,1.6vw,1rem);letter-spacing:.24em;text-transform:uppercase;color:#f5b82e}
+#splash h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,7.5vw,6rem);line-height:1.02;margin:0;color:#fff;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+#splash .ss{font-family:var(--font-display);font-weight:500;font-size:clamp(1rem,2.6vw,1.9rem);color:#9fe3bb;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#splash .sgo{margin-top:clamp(8px,2vh,24px);font:700 clamp(1rem,1.8vw,1.25rem)/1 var(--font-body);padding:16px 40px;border-radius:999px;border:0;background:#e5483d;color:#fff;cursor:pointer;box-shadow:0 8px 30px rgba(229,72,61,.45);min-height:52px}
+#splash .sgo:hover{background:#f05a4f}#splash .sgo:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#splash .shint{font-size:.85rem;color:#b9cfc2;margin:0}
+#splash .star{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#splash .sc>*{animation:rise .8s ease both}
+#splash .sc>*:nth-child(2){animation-delay:.1s}#splash .sc>*:nth-child(3){animation-delay:.2s}#splash .sc>*:nth-child(4){animation-delay:.3s}#splash .sc>*:nth-child(5){animation-delay:.45s}#splash .sc>*:nth-child(6){animation-delay:.55s}
+@media (prefers-reduced-motion:reduce){#splash,#splash .sc>*,#splash .star{animation:none!important;transition:none!important}}
 </style>
 
 <div class="shell">
@@ -238,6 +258,34 @@ h1,h2,h3,p{margin:0}
   </header>
   <section class="scores" id="scores" aria-label="Табло команд"></section>
   <main id="main"></main>
+</div>
+<div id="splash" role="dialog" aria-label="Заставка викторины">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="spSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030a10"/><stop offset=".55" stop-color="#0b2a2a"/><stop offset="1" stop-color="#1c5a45"/></linearGradient>
+<linearGradient id="spM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a58"/><stop offset="1" stop-color="#0f3a2c"/></linearGradient>
+<radialGradient id="spGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5b82e" stop-opacity=".55"/><stop offset="1" stop-color="#f5b82e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#spSky)"/>
+<g><circle cx="683" cy="87" r="1.8" fill="#fff" opacity="0.90"/><circle cx="118" cy="47" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1213" cy="39" r="1.0" fill="#fff" opacity="0.40"/><circle cx="196" cy="232" r="1.8" fill="#fff" opacity="0.40"/><circle cx="512" cy="56" r="1.8" fill="#fff" opacity="0.40"/><circle cx="1178" cy="73" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1304" cy="308" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1219" cy="213" r="1.0" fill="#fff" opacity="0.40"/><circle cx="115" cy="295" r="1.0" fill="#fff" opacity="0.60"/><circle cx="878" cy="83" r="1.0" fill="#fff" opacity="0.90"/><circle cx="651" cy="296" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1211" cy="302" r="1.0" fill="#fff" opacity="0.60"/><circle cx="219" cy="290" r="1.0" fill="#fff" opacity="0.90"/><circle cx="142" cy="326" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1413" cy="282" r="1.8" fill="#fff" opacity="0.60"/><circle cx="973" cy="309" r="1.8" fill="#fff" opacity="0.60"/><circle cx="633" cy="137" r="1.0" fill="#fff" opacity="0.90"/><circle cx="519" cy="51" r="1.4" fill="#fff" opacity="0.90"/><circle cx="1033" cy="185" r="1.8" fill="#fff" opacity="0.60"/><circle cx="1267" cy="47" r="1.0" fill="#fff" opacity="0.90"/><circle cx="876" cy="94" r="1.4" fill="#fff" opacity="0.40"/><circle cx="1021" cy="225" r="1.0" fill="#fff" opacity="0.90"/><circle cx="178" cy="401" r="1.4" fill="#fff" opacity="0.60"/><circle cx="1443" cy="189" r="1.8" fill="#fff" opacity="0.90"/><circle cx="954" cy="45" r="1.0" fill="#fff" opacity="0.60"/><circle cx="990" cy="366" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1517" cy="369" r="1.4" fill="#fff" opacity="0.90"/><circle cx="1203" cy="358" r="1.8" fill="#fff" opacity="0.60"/><circle cx="1487" cy="207" r="1.4" fill="#fff" opacity="0.40"/><circle cx="965" cy="191" r="1.0" fill="#fff" opacity="0.90"/><circle cx="259" cy="262" r="1.0" fill="#fff" opacity="0.40"/><circle cx="608" cy="76" r="1.0" fill="#fff" opacity="0.60"/><circle cx="820" cy="264" r="1.0" fill="#fff" opacity="0.40"/><circle cx="939" cy="215" r="1.4" fill="#fff" opacity="0.40"/><circle cx="901" cy="291" r="1.4" fill="#fff" opacity="0.90"/><circle cx="870" cy="193" r="1.8" fill="#fff" opacity="0.40"/><circle cx="329" cy="52" r="1.0" fill="#fff" opacity="0.40"/><circle cx="495" cy="347" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1013" cy="311" r="1.0" fill="#fff" opacity="0.60"/><circle cx="597" cy="12" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1114" cy="199" r="1.4" fill="#fff" opacity="0.40"/><circle cx="1434" cy="273" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1413" cy="418" r="1.8" fill="#fff" opacity="0.60"/><circle cx="837" cy="211" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1319" cy="215" r="1.0" fill="#fff" opacity="0.40"/><circle cx="157" cy="116" r="1.8" fill="#fff" opacity="0.40"/><circle cx="245" cy="184" r="1.0" fill="#fff" opacity="0.40"/><circle cx="20" cy="300" r="1.0" fill="#fff" opacity="0.90"/><circle cx="227" cy="196" r="1.0" fill="#fff" opacity="0.40"/><circle cx="445" cy="324" r="1.8" fill="#fff" opacity="0.40"/><circle cx="1319" cy="139" r="1.4" fill="#fff" opacity="0.90"/><circle cx="765" cy="252" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1019" cy="248" r="1.8" fill="#fff" opacity="0.60"/><circle cx="658" cy="53" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1555" cy="185" r="1.4" fill="#fff" opacity="0.60"/><circle cx="1437" cy="92" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1101" cy="195" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1132" cy="23" r="1.4" fill="#fff" opacity="0.90"/><circle cx="206" cy="366" r="1.4" fill="#fff" opacity="0.90"/><circle cx="771" cy="95" r="1.4" fill="#fff" opacity="0.40"/><circle cx="1110" cy="287" r="1.4" fill="#fff" opacity="0.90"/><circle cx="476" cy="323" r="1.0" fill="#fff" opacity="0.40"/><circle cx="840" cy="388" r="1.0" fill="#fff" opacity="0.40"/><circle cx="1080" cy="262" r="1.4" fill="#fff" opacity="0.90"/><circle cx="79" cy="24" r="1.4" fill="#fff" opacity="0.60"/><circle cx="550" cy="109" r="1.4" fill="#fff" opacity="0.60"/><circle cx="1500" cy="188" r="1.4" fill="#fff" opacity="0.40"/><circle cx="471" cy="62" r="1.0" fill="#fff" opacity="0.60"/><circle cx="422" cy="182" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1298" cy="322" r="1.0" fill="#fff" opacity="0.60"/><circle cx="1357" cy="186" r="1.0" fill="#fff" opacity="0.90"/><circle cx="265" cy="208" r="1.0" fill="#fff" opacity="0.60"/><circle cx="385" cy="232" r="1.4" fill="#fff" opacity="0.40"/><circle cx="1498" cy="212" r="1.8" fill="#fff" opacity="0.60"/><circle cx="1542" cy="53" r="1.0" fill="#fff" opacity="0.40"/><circle cx="280" cy="24" r="1.0" fill="#fff" opacity="0.90"/><circle cx="973" cy="345" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1240" cy="252" r="1.4" fill="#fff" opacity="0.40"/><circle cx="1143" cy="290" r="1.0" fill="#fff" opacity="0.40"/><circle cx="49" cy="419" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1554" cy="81" r="1.8" fill="#fff" opacity="0.40"/><circle cx="452" cy="24" r="1.4" fill="#fff" opacity="0.40"/><circle cx="619" cy="266" r="1.0" fill="#fff" opacity="0.90"/><circle cx="687" cy="142" r="1.8" fill="#fff" opacity="0.40"/><circle cx="144" cy="388" r="1.4" fill="#fff" opacity="0.60"/><circle cx="1376" cy="308" r="1.8" fill="#fff" opacity="0.90"/><circle cx="287" cy="282" r="1.0" fill="#fff" opacity="0.90"/><circle cx="1065" cy="19" r="1.8" fill="#fff" opacity="0.40"/><circle cx="1266" cy="12" r="1.0" fill="#fff" opacity="0.40"/><circle cx="309" cy="252" r="1.0" fill="#fff" opacity="0.90"/></g>
+<circle cx="1230" cy="190" r="170" fill="url(#spGlow)"/><circle cx="1230" cy="190" r="46" fill="#fbe9b5"/>
+<path d="M0 640 L180 560 L330 610 L520 520 L700 610 L880 540 L1060 620 L1250 530 L1420 600 L1600 540 L1600 900 L0 900Z" fill="#12463a" opacity=".55"/>
+<g transform="translate(-200 40) scale(1.25)"><path d="M330 700 L470 470 L560 440 L1080 440 L1170 470 L1300 700Z" fill="url(#spM)"/>
+<path d="M470 470 L560 440 L1080 440 L1170 470 L1110 480 L1030 462 L860 470 L700 458 L560 470Z" fill="#6fb89a" opacity=".5"/>
+<path d="M560 440 L610 520 L600 700 L520 700Z M1080 440 L1030 530 L1060 700 L1140 700Z" fill="#0b2e24" opacity=".45"/>
+</g>
+<path d="M0 760 C220 700 380 740 600 710 C860 670 1100 740 1340 700 C1480 676 1560 700 1600 690 L1600 900 L0 900Z" fill="#0b2a1f"/>
+<path d="M0 830 C260 790 520 840 800 810 C1080 780 1340 840 1600 800 L1600 900 L0 900Z" fill="#06150f"/>
+<g fill="#06150f"><path d="M120 830 l22 -80 l22 80z M150 830 l18 -62 l18 62z M1380 840 l24 -86 l24 86z M1420 840 l18 -64 l18 64z M60 850 l16 -54 l16 54z"/></g>
+</svg>
+<div class="sc">
+<div class="sflag" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="sk">Интеллектуально-спортивная викторина</div>
+<h1>Открой Татарстан</h1>
+<p class="ss">территория спорта</p>
+<button class="sgo" id="splashgo" type="button">Начать игру</button>
+<p class="shint">АГТУ ВШН · Альметьевск · нажмите Enter или пробел</p>
+</div>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -596,7 +644,13 @@ document.addEventListener("change",function(ev){
 try{var th=localStorage.getItem(KEY+"-theme");if(th)document.documentElement.setAttribute("data-theme",th);}catch(e){}
 render();
 })();
-</script>
 
-</body>
-</html>
+/* заставка */
+(function(){var sp=document.getElementById("splash");if(!sp)return;var closed=false;
+function close(){if(closed)return;closed=true;sp.classList.add("out");setTimeout(function(){sp.hidden=true;},750);document.removeEventListener("keydown",key,true);}
+function key(ev){if(ev.key==="Enter"||ev.key===" "||ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();close();}}
+document.addEventListener("keydown",key,true);
+document.getElementById("splashgo").addEventListener("click",close);
+try{document.getElementById("splashgo").focus({preventScroll:true});}catch(e){}
+})();
+</script>
